@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TK-MS029 Control Center</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cinematic.css">
+</head>
+<body>
+<div class="fx"><i class="a1"></i><i class="a2"></i><i class="a3"></i><div class="grid"></div></div>
+<div class="intro"><div class="mark"><div class="ring"></div><div class="name"><b>TK-MS029</b> CONTROL</div><div class="bar"><i></i></div></div></div>
+<div class="app">
+  <!-- title bar -->
+  <header class="titlebar">
+    <div class="brand" data-drag><div class="logo"></div><span><b>TK-MS029</b> Control Center</span></div>
+    <div class="drag" data-drag></div>
+    <button class="winbtn" id="wmin" title="Minimize"><svg width="10" height="10"><path d="M0 5h10" stroke="currentColor"/></svg></button>
+    <button class="winbtn" id="wmax" title="Maximize"><svg class="i-max" width="10" height="10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg><svg class="i-rest" width="10" height="10"><path d="M2.5 2.5V.5h7v7h-2M.5 2.5h7v7h-7z" fill="none" stroke="currentColor"/></svg></button>
+    <button class="winbtn close" id="wclose" title="Close"><svg width="10" height="10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg></button>
+  </header>
+
+  <div class="body">
+    <!-- sidebar -->
+    <aside class="side">
+      <div class="device">
+        <div class="thumb" id="thumb"></div>
+        <h3>TECKNET TK-MS029</h3>
+        <div class="sub" id="devsub">Looking for receiver…</div>
+        <div class="pills">
+          <span class="pill"><i class="dot" id="cdot"></i><span id="ctext">Offline</span></span>
+          <span class="pill" id="battpill" style="display:none"><span class="batt"><i id="battbar"></i></span><span id="batttext">–</span></span>
+        </div>
+      </div>
+      <nav id="nav">
+        <div class="navh">DEVICE</div>
+        <button data-page="perf" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg>Performance</button>
+        <button data-page="cust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v6"/></svg>Customize</button>
+        <button data-page="mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>Macros</button>
+        <button data-page="ptr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l14 8-6 2-2 6z"/></svg>Pointer &amp; Scroll</button>
+        <button data-page="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Calibration</button>
+        <div class="navh">SYSTEM</div>
+        <button data-page="prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>Profiles</button>
+        <button data-page="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Polling Test</button>
+        <button data-page="diag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Device Info</button>
+        <button data-page="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</button>
+      </nav>
+      <div class="foot">Changes apply to the TK-MS029 only; your other mice are untouched.<br><span class="kbd">Ctrl</span>+<span class="kbd">S</span> applies changes.</div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div><h1 id="ptitle">Performance</h1><div class="desc" id="pdesc"></div></div>
+        <div class="spacer"></div>
+        <div class="profsel">
+          <button class="profbtn" id="profbtn"><div><small>PROFILE</small><span id="profname">Default</span></div>
+            <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></button>
+          <div class="menu" id="profmenu"></div>
+        </div>
+        <div class="applywrap">
+          <span class="dirty" id="dirty">● Unsaved changes</span>
+          <button class="btn primary" id="apply"><span class="spin"></span><span id="applytxt">Apply</span></button>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="banner" id="banner"></div>
+          <div class="banner up" id="upbanner"></div>
+
+        <!-- PERFORMANCE -->
+        <section class="page active" id="page-perf">
+          <div class="grid">
+            <div class="card">
+              <div class="row between"><h2>Speed stages <span class="tag">SOFTWARE DPI</span></h2>
+                <label class="toggle"><input type="checkbox" id="spon"><span class="sw"></span>Use speed stages in this profile</label></div>
+              <p class="hint">Sensitivity stages on top of the mouse's own DPI. Set a button to <b>Speed cycle</b>, <b>Speed up</b> or <b>Speed down</b> in Customize to switch between them, with a pop-up showing the stage. The <b style="color:var(--accent)">ACTIVE</b> stage is used when this profile loads. They change the Windows pointer speed, so they affect every mouse.</p>
+              <div class="stages" id="stages"></div>
+              <div class="dpiedit">
+                <div><div class="bigdpi" id="bigdpi">10<small>SPEED</small></div><div class="desc" id="stageinfo" style="margin-top:8px"></div></div>
+                <div>
+                  <div class="sliderrow"><label id="xlab">Speed</label><input type="range" id="dpix" min="1" max="20"><input class="num" id="dpixn" type="number" min="1" max="20"></div>
+                  <div class="desc" id="effdpi" style="margin:10px 0 0 40px"></div>
+                </div>
+              </div>
+              <div class="stageactions">
+                <button class="btn sm" id="setactive">Set as active stage</button>
+                <button class="btn sm" id="togglestage">Turn stage off</button>
+                <button class="btn sm ghost" id="addstage">+ Add stage</button>
+                <button class="btn sm ghost" id="delstage">Remove stage</button>
+                <div class="presets"><span class="lbl">Presets</span>
+                  <button class="chip" data-preset="office">Office</button>
+                  <button class="chip" data-preset="fps">FPS</button>
+                  <button class="chip" data-preset="design">Design</button>
+                  <button class="chip" data-preset="wide">Big screen</button></div>
+              </div>
+            </div>
+            <div class="card s4">
+              <h2>DPI on the mouse</h2>
+              <p class="hint">The TK-MS029 switches its own DPI with the <b>DPI button</b> behind the wheel (6 levels, 800 to 4800). Pick the level you keep it on so effective DPI and calibration add up.</p>
+              <div class="seg" id="hwseg"><div class="thumb"></div></div>
+              <div class="kvs" id="hwkv" style="margin-top:16px"></div>
+              <button class="btn sm" style="margin-top:14px" id="measurebtn">Measure my real DPI</button>
+            </div>
+            <div class="card s4">
+              <h2>Precision (hold)</h2>
+              <p class="hint">Set any button to <b>Precision (hold)</b> in Customize. While you hold it, the pointer slows to this speed for fine work, then goes straight back.</p>
+              <div class="opt col"><div class="row between"><div class="k">Speed while held</div><div class="v" id="prec_v"></div></div>
+                <input type="range" id="prec_r" min="1" max="20" step="1"><div class="ticks" id="prec_ticks"></div></div>
+            </div>
+            <div class="card s4">
+              <h2>Live status</h2>
+              <p class="hint">What the app sees from the receiver and the mouse.</p>
+              <div class="kvs" id="livekv"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOMIZE -->
+        <section class="page" id="page-cust">
+          <div class="cust">
+            <div class="mousestage" id="mousestage"></div>
+            <div class="panel">
+              <h3>Buttons</h3>
+              <div class="cur">Pick a button on the picture or in the list, then choose what it does. Changes only affect the TK-MS029.</div>
+              <div class="funcs" id="funcs"></div>
+              <div class="panelfoot"><button class="btn sm ghost" id="resetbtns">Restore default buttons</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- POINTER -->
+        <section class="page" id="page-mac">
+          <div class="macgrid">
+            <div class="card maclist">
+              <div class="row between"><h2>Macros</h2><button class="btn sm primary" id="mnew">+ New</button></div>
+              <p class="hint">Record once, assign to any button in Customize.</p>
+              <div id="mlist"></div>
+            </div>
+            <div class="card maced" id="maced">
+              <div class="empty" id="mempty"><div class="eico">⌨</div><h3>No macro selected</h3><p>Create a macro to record keystrokes and clicks, then assign it to a button.</p><button class="btn primary" id="mnew2">Create your first macro</button></div>
+              <div id="medit" hidden>
+                <div class="medhead">
+                  <input class="mname" id="mname" maxlength="40" spellcheck="false">
+                  <div class="row"><button class="btn sm" id="mtest" title="Plays the macro 3 seconds after you click, so you can switch to another window">▶ Test in 3 s</button><button class="btn sm danger" id="mdel">Delete</button></div>
+                </div>
+                <div class="medbar">
+                  <button class="rec" id="mrec"><span class="rdot"></span><span id="mrect">Record</span></button>
+                  <label class="toggle"><input type="checkbox" id="mrecdel" checked><span class="sw"></span>Record delays</label>
+                  <div class="sp"></div>
+                  <div class="addmenu"><button class="btn sm" id="madd">+ Add step ▾</button>
+                    <div class="dd" id="maddmenu" hidden>
+                      <button data-add="key">Key press</button><button data-add="text">Type text</button>
+                      <button data-add="delay">Delay</button><button data-add="click">Mouse click</button>
+                      <button data-add="wheel">Scroll</button></div></div>
+                  <button class="btn sm ghost" id="mclear">Clear</button>
+                </div>
+                <div class="recpad" id="recpad" hidden>Recording: press keys and click inside this box. Click <b>Stop</b> when done.</div>
+                <div class="steps" id="msteps"></div>
+                <div class="medfoot" id="mfoot"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-ptr">
+          <div class="grid">
+            <div class="card s8">
+              <h2>Windows pointer &amp; scroll <span class="tag">APPLIES INSTANTLY</span></h2>
+              <p class="hint">These are Windows settings for every mouse, so they change immediately, with no Apply needed. For gaming, turn off <i>Enhance pointer precision</i> and set your sensitivity with DPI instead.</p>
+              <div class="kv"><div class="k">Pointer speed<small>Windows default is 10</small></div><input type="range" id="os_speed" min="1" max="20"><div class="v" id="os_speed_v"></div></div>
+              <div class="kv"><div class="k">Enhance pointer precision<small>Mouse acceleration</small></div><label class="toggle"><input type="checkbox" id="os_acc"><span class="sw"></span><span id="os_acc_t"></span></label><div></div></div>
+              <div class="kv"><div class="k">Scroll lines per notch</div><input type="range" id="os_lines" min="1" max="20"><div class="v" id="os_lines_v"></div></div>
+              <div class="kv"><div class="k">Scroll a whole page<small>Instead of lines</small></div><label class="toggle"><input type="checkbox" id="os_page"><span class="sw"></span></label><div></div></div>
+              <div class="kv"><div class="k">Horizontal scroll<small>Characters per notch (thumb wheel)</small></div><input type="range" id="os_hs" min="1" max="20"><div class="v" id="os_hs_v"></div></div>
+              <div class="kv"><div class="k">Double-click speed<small>Max gap between clicks</small></div><input type="range" id="os_dbl" min="200" max="900" step="10"><div class="v" id="os_dbl_v"></div></div>
+            </div>
+            <div class="card s4">
+              <h2>Double-click test</h2>
+              <p class="hint">Double-click the box to try your current speed.</p>
+              <div class="dbl" id="dbltest">Double-click here</div>
+              <button class="btn sm" style="margin-top:14px" id="os_reset">Restore Windows defaults</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILES -->
+        <section class="page" id="page-prof">
+          <div class="grid">
+            <div class="card">
+              <div class="row between"><h2>Profiles</h2>
+                <div class="row"><button class="btn sm" id="pimport">Import…</button><button class="btn sm" id="pexport">Export current…</button><button class="btn sm primary" id="pnew">+ New profile</button></div></div>
+              <p class="hint">A profile holds every setting. Link apps to a profile to switch automatically when that app is in front.</p>
+              <div class="plist" id="plist"></div>
+            </div>
+            <div class="card">
+              <h2>Automatic switching</h2>
+              <p class="hint">When on, the app watches which program is in front and switches to the linked profile: buttons, actions and speed. Leave this app running in the background for it to work.</p>
+              <div class="row" style="gap:28px">
+                <label class="toggle"><input type="checkbox" id="autosw"><span class="sw"></span>Switch profiles automatically</label>
+                <div class="row"><span class="desc">When no linked app is in front, use</span><select class="num" style="width:180px;text-align:left" id="defprof"></select></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CALIBRATION -->
+        <section class="page" id="page-cal">
+          <div class="caltabs" id="caltabs"></div>
+          <div class="grid">
+            <div class="card s8" id="calstage">
+              <div class="row between"><h2 id="caltitle">DPI accuracy</h2><button class="btn primary" id="calgo">Start</button></div>
+              <div id="calbody"></div>
+            </div>
+            <div class="card s4"><h2>Results</h2><div id="calres"></div></div>
+          </div>
+        </section>
+
+        <!-- TEST -->
+        <section class="page" id="page-test">
+          <div class="meter">
+            <div class="card gauge">
+              <div class="n" id="rnow">0</div><div class="u">Hz right now</div>
+              <div class="stats">
+                <div class="stat"><b id="ravg">0</b><span>AVERAGE</span></div>
+                <div class="stat"><b id="rpeak">0</b><span>PEAK</span></div>
+                <div class="stat"><b id="rset">–</b><span>MOUSE</span></div>
+              </div>
+              <button class="btn primary" style="margin-top:22px;width:100%" id="rstart">Start test</button>
+            </div>
+            <div class="card"><h2>Report rate over time</h2><p class="hint">Move the TK-MS029 in fast circles. The test follows the TK-MS029 (other mice are ignored while it moves). Its report rate is fixed by the mouse; big dips usually mean wireless interference. Try a USB port closer to the mouse, or a USB extension cable.</p><canvas id="graph"></canvas></div>
+          </div>
+        </section>
+
+        <!-- DIAG -->
+        <section class="page" id="page-diag">
+          <div class="grid">
+            <div class="card s6"><h2>Device</h2><p class="hint">What the receiver and mouse report.</p><div class="kvs" id="diagkv"></div></div>
+            <div class="card s6"><h2>Activity</h2><p class="hint">Recent events.</p><div id="diaglog"></div></div>
+          </div>
+        </section>
+        <section class="page" id="page-set">
+          <div class="grid">
+            <div class="card s6">
+              <h2>Background</h2>
+              <p class="hint">Button changes, macros and per-app profiles all work through the app, so it needs to be running. It sits quietly in the tray.</p>
+              <div class="opt"><div class="k">Button remapping<small>Turn off to use the TK-MS029 exactly as it comes, without closing the app (also in the tray menu)</small></div><label class="toggle"><input type="checkbox" id="st_remap"><span class="sw"></span></label></div>
+              <div class="opt"><div class="k">Keep running in the tray when closed<small>The close button hides the window instead of quitting</small></div><label class="toggle"><input type="checkbox" id="st_tray"><span class="sw"></span></label></div>
+              <div class="opt"><div class="k">Start with Windows<small>Opens hidden in the tray when you sign in</small></div><label class="toggle"><input type="checkbox" id="st_boot"><span class="sw"></span></label></div>
+            </div>
+            <div class="card s6">
+              <h2>Updates</h2>
+              <p class="hint">New versions come from this app's GitHub releases and are checked against GitHub's checksum before installing.</p>
+              <div class="opt"><div class="k">TK-MS029 Control Center <span class="upver" id="upver"></span><small id="upmsg">Checks GitHub for new versions.</small></div>
+                <div class="row"><button class="btn sm ghost" id="upcheck">Check for updates</button><button class="btn sm primary" id="upgo" hidden>Update now</button></div></div>
+              <div class="upprog" id="upprog" hidden><i></i></div>
+              <div class="opt"><div class="k">Install updates automatically<small>Checks a few times a day and updates quietly while the window is closed. Profiles and settings are kept.</small></div><label class="toggle"><input type="checkbox" id="st_upd"><span class="sw"></span></label></div>
+              <div class="opt"><div class="k">What's new<small>Release notes and downloads on GitHub</small></div><button class="btn sm ghost" id="uprel">Open</button></div>
+            </div>
+            <div class="card s6">
+              <h2>Notifications</h2>
+              <p class="hint">Small pop-ups so you always know what the mouse is doing.</p>
+              <div class="opt"><div class="k">On-screen display<small>Shows speed stage and profile changes at the bottom of the screen</small></div><div class="row"><button class="btn sm ghost" id="st_osdtry">Preview</button><label class="toggle"><input type="checkbox" id="st_osd"><span class="sw"></span></label></div></div>
+              <div class="opt"><div class="k">Low battery alert<small>A Windows notification when the battery drops this low (when Windows reports the level, over Bluetooth)</small></div><select class="num" id="st_batt" style="width:110px"><option value="0">Off</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option></select></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="fx.js"></script>
+<script src="mouse.js"></script>
+<script src="app.js"></script>
+<script src="macros-ui.js"></script>
+<script src="calib.js"></script>
+<script src="updates.js"></script>
+</body>
+</html>
