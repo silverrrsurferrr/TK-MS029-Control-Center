@@ -8,24 +8,45 @@ window.Pair = (() => {
   let visible = false, timer = 0, P = null, mode = null, lastHtml = '', wasActive = null, btSeen = null;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
-  // The underside, front at the top (after TECKNET's parts diagram): the three channel
-  // lights, the connection button, the on/off switch and the receiver slot.
+  // The underside, front at the top, traced from photos of a real TK-MS029: front glide pad
+  // under the charging port, the printed label strip down the middle (three channel lights,
+  // the connection button, the sensor and the round ON/OFF switch), side and rear glide
+  // pads, the serial sticker and the receiver slot. The thumb rest flares to the right
+  // because the mouse is upside down.
   function under(ch) {
     const lit = {'2.4': 0, 'bt1': 1, 'bt2': 2}[ch] ?? 0;
-    const lights = ['2.4G', 'BT1', 'BT2'].map((t, i) => `
-      <circle cx="${92 + i * 26}" cy="92" r="7" class="pl ${i === lit ? 'on' : ''}"/>
-      <text x="${92 + i * 26}" y="74" text-anchor="middle" class="plt">${t}</text>`).join('');
-    return `<svg class="punder" viewBox="0 0 240 330" aria-label="Underside of the TK-MS029">
-      <path d="M120 14 C 170 14 196 40 202 92 C 208 150 206 230 194 270 C 184 304 156 318 124 318
-               C 92 318 70 306 58 288 C 40 262 34 220 34 172 C 34 120 40 60 66 32 C 82 18 100 14 120 14 Z" class="pbody"/>
-      <rect x="108" y="8" width="24" height="10" rx="3" class="pport"/>
+    const lights = [0, 1, 2].map(i => `<circle cx="${232 + i * 22}" cy="172" r="5.5" class="pl ${i === lit ? 'on' : ''}"/>`).join('');
+    const call = (y, x2, y2, t) => `<path d="M-6 ${y} H ${x2 < 120 ? x2 - 10 : 120} L ${x2} ${y2}" class="pcl"/>
+      <circle cx="${x2}" cy="${y2}" r="3" class="pcd"/><text x="-12" y="${y + 6}" text-anchor="end" class="plt">${t}</text>`;
+    return `<svg class="punder" viewBox="-190 10 640 560" aria-label="Underside of the TK-MS029">
+      <defs><radialGradient id="pug" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#26282d"/><stop offset="1" stop-color="#111215"/></radialGradient></defs>
+      <path class="pbody" d="M160 45 C 205 24 318 22 352 46 C 372 72 372 140 376 196 C 380 236 418 262 434 312
+        C 448 362 440 430 412 478 C 384 526 330 552 262 550 C 200 548 148 532 104 514 C 66 498 50 460 50 404
+        C 50 340 60 260 78 190 C 92 130 118 74 160 45 Z"/>
+      <path class="pedge" d="M376 196 C 380 236 418 262 434 312 C 448 362 440 430 412 478"/>
+      <rect x="236" y="22" width="40" height="12" rx="4" class="pport"/>
+      <path class="ppad" d="M170 58 C 215 44 312 42 344 58 C 350 74 350 96 344 108 C 300 116 220 116 172 108 C 164 92 164 72 170 58 Z"/>
+      <rect x="80" y="276" width="42" height="124" rx="12" class="ppad"/>
+      <rect x="350" y="300" width="44" height="140" rx="12" class="ppad"/>
+      <rect x="186" y="140" width="108" height="276" rx="8" class="plabel"/>
+      ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${i % 2 ? 268 : 194}" y="${150 + i * 32}" width="${i % 3 ? 18 : 12}" height="3" rx="1.5" class="ptxt"/>`).join('')}
       ${lights}
-      <circle cx="80" cy="140" r="13" class="pbtn"/><circle cx="80" cy="140" r="13" class="pbtn-ring"/>
-      <text x="104" y="144" class="plt l">connection button</text>
-      <rect x="66" y="186" width="30" height="14" rx="7" class="psw"/><circle cx="${89}" cy="193" r="5" class="psw-k"/>
-      <text x="104" y="197" class="plt l">ON / OFF</text>
-      <rect x="92" y="228" width="56" height="34" rx="7" class="pslot"/>
-      <text x="120" y="280" text-anchor="middle" class="plt">receiver slot</text>
+      <rect x="228" y="182" width="8" height="10" rx="1.5" class="pico"/><text x="254" y="191" text-anchor="middle" class="plt s ico">ᛒ1</text><text x="276" y="191" text-anchor="middle" class="plt s ico">ᛒ2</text>
+      <text x="232" y="160" text-anchor="middle" class="plt s">2.4G</text><text x="254" y="160" text-anchor="middle" class="plt s">BT1</text><text x="276" y="160" text-anchor="middle" class="plt s">BT2</text>
+      <circle cx="244" cy="218" r="13" class="pbtn"/><circle cx="244" cy="218" r="13" class="pbtn-ring"/>
+      <text x="270" y="256" class="pmark">FC</text>
+      <rect x="226" y="278" width="24" height="40" rx="5" class="psens"/><rect x="231" y="288" width="14" height="20" rx="3" class="psens-l"/>
+      <text x="224" y="350" class="pmark">CE</text>
+      <circle cx="232" cy="384" r="14" class="psw"/><rect x="226" y="372" width="12" height="12" rx="3" class="psw-k"/>
+      <text x="212" y="376" text-anchor="end" class="plt s l">ON</text><text x="212" y="398" text-anchor="end" class="plt s">OFF</text>
+      <ellipse cx="318" cy="362" rx="34" ry="21" class="pstk"/>
+      <rect x="158" y="428" width="104" height="44" rx="9" class="pslot"/><rect x="172" y="440" width="76" height="20" rx="4" class="prx"/>
+      <path class="ppad" d="M166 484 C 200 478 236 478 270 484 C 270 508 246 528 218 528 C 190 528 166 508 166 484 Z"/>
+      ${call(34, 236, 28, 'Charging port')}
+      ${call(172, 226, 172, 'Channel lights')}
+      ${call(220, 231, 218, 'Connection button')}
+      ${call(386, 198, 386, 'ON / OFF switch')}
+      ${call(450, 158, 450, 'Receiver slot')}
     </svg>`;
   }
 
