@@ -3,7 +3,7 @@
 # TK-MS029 Control Center
 ### The software the TECKNET TK-MS029 never came with
 
-**Button remapping · Thumb wheel · Gestures · Macros · Speed stages · Precision mode · Calibration · Per-app profiles: in one fast, free app for Windows 10 and 11.**
+**Button remapping · Thumb wheel · Gestures · Macros · Speed stages · Precision mode · Calibration · Pairing · Per-app profiles: in one fast, free app for Windows 10 and 11.**
 
 <sub>For the **TECKNET TK-MS029** ergonomic wireless mouse (sold as the *TECKNET Ergo Tri-Mode Silent Mouse*), with 2.4 GHz and Bluetooth, a thumb scroll wheel and six DPI levels up to 4800.</sub>
 
@@ -30,6 +30,7 @@ The **TECKNET TK-MS029** is a comfortable, MX-style ergonomic mouse: a big thumb
 - 🎚️ **Speed stages**: switch sensitivity from a button, with an on-screen pop-up showing the effective DPI
 - 🎯 **Precision (hold)**: slow the pointer right down while you hold a button, for pixel-exact work or aiming
 - 📏 **Calibration suite**: measure your real DPI, rate your mouse pad, match sensitivity across games, and test buttons and both scroll wheels
+- 📡 **Pairing guide** for the 2.4 GHz receiver and both Bluetooth channels, with a live check that the mouse is connected
 - 🎮 **Per-app profiles** that switch automatically when you open a game or app
 - 🔄 **Updates itself** from GitHub, checked against GitHub's checksum
 - 🪶 **Light**: the settings window only exists while it's open; a tiny tray service does the rest
@@ -104,6 +105,19 @@ Six tools that measure your actual mouse instead of trusting the box. They follo
 | **Scroll wheel** | Finds notches that **skip or scroll the wrong way**, on the main wheel and the thumb wheel |
 | **Straight lines** | Shows how much your swipes **tilt and wobble** |
 
+### Pairing
+![Pairing: guided steps to connect the TK-MS029 over its 2.4 GHz receiver or Bluetooth, with live connection status](docs/pairing.png)
+
+Mouse stopped connecting, or setting it up on Bluetooth? The **Pairing** page walks you through it and checks each step live:
+
+- **2.4 GHz and Bluetooth guides** showing the mouse's underside: the on/off switch, the connection button and the **2.4G · BT1 · BT2** channel lights
+- **Live check:** turns green the moment the app sees the mouse move, and tells you if it's on a different channel than the one you're setting up
+- **Bluetooth pairings at a glance:** which of *TK-MS029 BT1* / *BT2* Windows has paired, and which is connected right now
+- **One click to Windows Bluetooth settings**, plus troubleshooting for both connections
+- When the mouse isn't connecting, the status in the sidebar takes you straight to Pairing
+
+> The TK-MS029 pairs from its own connection button, so the app guides you rather than sending a pairing command to the receiver.
+
 ### Macros
 - **Record** keystrokes and mouse clicks with their real timing, then edit every step
 - Play **once**, **N times**, **while held** or **toggled** on and off
@@ -162,7 +176,8 @@ You have a TK-MS029 if it matches this:
 
 - **TECKNET** printed on the palm, a large sculpted thumb rest and a black matte finish
 - A **thumb scroll wheel** on the left side, with **two thumb buttons** beside it (one in front, one behind)
-- A metal scroll wheel with a small **DPI button** behind it, and **three blue LEDs** on the left side that show the DPI level
+- A metal scroll wheel with a small **DPI button** behind it, and **three blue charge lights** on the left side
+- Underneath: an **ON / OFF** switch, a **connection button** with **2.4G · BT1 · BT2** lights, and a slot that stores the USB receiver
 - **2.4 GHz USB-A receiver** plus **Bluetooth** (it shows up as *TK-MS029 BT1* / *BT2*)
 - **4800 DPI** max in 6 levels, rechargeable **700 mAh** battery over USB-C, about **95 g** and **12.5 × 8.3 × 4.6 cm**
 - Model **TK-MS029** on the label underneath; the receiver appears in Windows as *Compx 2.4G Receiver* (USB ID `25A7:FA61`)
@@ -181,7 +196,7 @@ Open the app → **Customize** → click the thumb wheel or a thumb button on th
 Rolled **forward** (toward the scroll wheel) it scrolls **right**; rolled **back** it scrolls **left**. To reverse it, swap the two on **Customize**.
 
 **How do I change the DPI on the TK-MS029?**
-Press the DPI button behind the scroll wheel: it steps through 800, 1200, 1600, 2400, 3200 and 4800 DPI, and the blue LEDs show the level. The app can't change the mouse's DPI directly, but **speed stages** give you button-switchable sensitivity on top of it, with a pop-up on screen.
+Press the DPI button behind the scroll wheel: it steps through 800, 1200, 1600, 2400, 3200 and 4800 DPI (1600 out of the box). The app can't change the mouse's DPI directly, but **speed stages** give you button-switchable sensitivity on top of it, with a pop-up on screen.
 
 **Can I change the polling rate?**
 No. The report rate is fixed inside the mouse. The **Polling Test** page shows what it actually sends.
@@ -193,10 +208,16 @@ No. Remapping is per device: clicks from any other mouse pass through untouched.
 Yes, for remaps, gestures, macros and profiles, because the mouse has no memory for settings. It sits in the tray and uses almost no CPU. Quit it and the mouse works exactly as it came.
 
 **Can I see the battery level?**
-Over Bluetooth, if Windows reports it, the app shows it and can warn you when it's low. The 2.4 GHz receiver doesn't report battery, so there the mouse's own LED is the indicator.
+Over Bluetooth, if Windows reports it, the app shows it and can warn you when it's low. The 2.4 GHz receiver doesn't report battery, so there the three charge lights on the side of the mouse are the indicator.
 
 **Does it work over Bluetooth?**
 Yes. Remapping works the same over the 2.4 GHz receiver and over Bluetooth.
+
+**How do I pair the TK-MS029 with Bluetooth?**
+Switch it on, press the connection button underneath until the **BT1** or **BT2** light is on, then hold the button for 3–5 seconds until the light blinks quickly. In Windows, open **Bluetooth settings → Add device → Bluetooth** and pick *TK-MS029 BT1* (or BT2). The app's **Pairing** page shows each step and confirms when it's connected.
+
+**My TK-MS029 won't connect. What should I check?**
+Open **Pairing** (or click the status in the sidebar). Check that the light underneath is on the channel you want (2.4G, BT1 or BT2), that the receiver is plugged in for 2.4G, and that the mouse is charged. For Bluetooth, removing the old pairing in Windows and pairing again usually fixes it.
 
 **How do I update TK-MS029 Control Center?**
 You don't have to. The app checks its GitHub releases a few times a day and updates itself while its window is closed, keeping your profiles and settings. You can also press **Check for updates** in **Settings → Updates**. Every download is checked against the SHA-256 checksum GitHub publishes before it replaces anything.

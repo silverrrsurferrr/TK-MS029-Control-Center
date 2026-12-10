@@ -36,7 +36,9 @@ class Api:
         self._svc = {}
         self._reload_timer = None
         self._frame = winframe.Frame(APP_NAME)
+        self._bt = {"devs": None, "t": 0.0, "want": 0.0}
         threading.Thread(target=self._bg, daemon=True).start()
+        threading.Thread(target=self._bt_loop, daemon=True).start()
 
     # ------------------------------------------------------------ helpers
     def _note(self, text):
@@ -126,6 +128,44 @@ class Api:
             "measured": d.get("measured"),
             "pending": False,
         }
+
+    # ------------------------------------------------------------ pairing
+    # The TK-MS029 pairs from its own connection button, not from a command, so the
+    # Pairing page guides the steps and watches what happens: the receiver, which link
+    # the mouse's input arrives on, and the Bluetooth pairings Windows has for it.
+    def _bt_loop(self):
+        """Refresh the Bluetooth pairings every few seconds, only while the Pairing page asks."""
+        while True:
+            if time.time() - self._bt["want"] < 6:
+                devs = P.bt_devices()
+                if devs is not None:
+                    old = {d["name"] for d in (self._bt["devs"] or [])}
+                    for d in devs:
+                        if self._bt["devs"] is not None and d["name"] not in old:
+                            self._note(f"Bluetooth: {d['name']} paired")
+                    self._bt.update(devs=devs, t=time.time())
+                time.sleep(2.5)
+            else:
+                time.sleep(0.5)
+
+    def pair_state(self):
+        self._bt["want"] = time.time()
+        svc = core.send({"cmd": "state"}, 0.3) or {}
+        seen = max(self._meter.tk_seen, svc.get("seen") or 0)
+        ago = time.time() - seen if seen else None
+        return {
+            "receiver": self._rx.connected,
+            "receiver_pid": f"{P.VID:04X}:{P.PID:04X}" if self._rx.connected else None,
+            "active": ago is not None and ago < 3,
+            "last_seen": round(ago, 1) if ago is not None else None,
+            "link": self._meter.tk_link or svc.get("link"),
+            "bt": self._bt["devs"],
+            "battery": svc.get("battery"),
+        }
+
+    def open_bt_settings(self):
+        os.startfile("ms-settings:bluetooth")
+        return True
 
     def capabilities(self):
         return P.CAPS

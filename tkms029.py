@@ -263,6 +263,29 @@ def bt_battery(max_age=300):
     return _BT_CACHE["v"]
 
 
+def bt_devices():
+    """The TK-MS029's Bluetooth pairings in Windows (one per channel it was paired on,
+    named like "TK-MS029 BT1"), each with whether Windows says it's connected now.
+    Returns None if the query failed. Takes about a second: call it off the UI thread."""
+    ps = ("Get-PnpDevice -Class Bluetooth -ErrorAction SilentlyContinue | "
+          "?{$_.FriendlyName -match 'MS029' -and $_.InstanceId -match '^BTH(ENUM|LE)\\\\DEV_'} | "
+          "%{$c=(Get-PnpDeviceProperty -InstanceId $_.InstanceId "
+          "-KeyName '{83DA6326-97A6-4088-9453-A1923F573B29} 15' -ErrorAction SilentlyContinue).Data;"
+          "$_.FriendlyName + '|' + [int][bool]$c}")
+    try:
+        out = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps],
+                             capture_output=True, text=True, timeout=15,
+                             creationflags=0x08000000).stdout
+    except Exception:
+        return None
+    devs = []
+    for line in out.splitlines():
+        name, _, c = line.strip().rpartition("|")
+        if name:
+            devs.append({"name": name, "connected": c == "1"})
+    return sorted(devs, key=lambda d: d["name"])
+
+
 # ---------------------------------------------------------------- carrying out a code
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 HID_TO_VK = {}

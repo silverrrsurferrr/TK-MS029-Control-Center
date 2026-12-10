@@ -10,6 +10,7 @@ const PAGES = {
   ptr: ['Pointer & Scroll', 'Windows cursor and scrolling behaviour'],
   cal: ['Calibration', 'Measure and tune your sensor, surface, buttons and aim'],
   prof: ['Profiles', 'Save setups and switch per app'],
+  pair: ['Pairing', 'Connect the mouse over its receiver or Bluetooth'],
   test: ['Polling Test', 'Measure what the TK-MS029 really sends'],
   diag: ['Device Info', 'Receiver, connection and remapping details'],
   set: ['Settings', 'Background, startup and notifications'],
@@ -75,6 +76,7 @@ function go(page) {
   if (page === 'set' && window.Macros) Macros.renderSettings();
   if (page !== 'test' && testing) toggleTest();
   if (window.Calib) { if (page === 'cal') Calib.show(); else Calib.hide(); }
+  if (window.Pair) { if (page === 'pair') Pair.show(); else Pair.hide(); }
 }
 
 /* ------------------------------------------------------------- header / device */
@@ -85,6 +87,10 @@ function renderDevice() {
   if (S.online) { dot.className = 'dot on'; $('#ctext').textContent = 'Connected'; }
   else if (S.receiver) { dot.className = 'dot warn'; $('#ctext').textContent = 'Idle'; }
   else { dot.className = 'dot bad'; $('#ctext').textContent = 'No receiver'; }
+  const pill = dot.parentElement;                      // not connecting? one click to Pairing
+  pill.classList.toggle('link', !S.online);
+  pill.title = S.online ? '' : 'Mouse not connecting? Open Pairing';
+  pill.onclick = S.online ? null : () => go('pair');
   $('#devsub').textContent = S.receiver || S.online ? `${st.link || '2.4 GHz'} · ${draft.hw_dpi} DPI` : 'Plug in the USB receiver';
   if (st.battery != null) {
     $('#battpill').style.display = '';
@@ -106,7 +112,7 @@ function renderDevice() {
     ['DPI', `${draft.hw_dpi} (on the mouse)`],
     ['Report rate', 'Set by the mouse'],
     ['Button remapping', remapTxt],
-    ['Battery', st.battery != null ? st.battery + '%' : 'LED on the mouse'],
+    ['Battery', st.battery != null ? st.battery + '%' : 'Charge lights on the mouse'],
   ];
   $('#livekv').innerHTML = kv.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join('');
   const rs = S.remap_stats || {};

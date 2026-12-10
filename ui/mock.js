@@ -30,6 +30,10 @@
     set_auto_switch: async () => true, pick_exe: async () => 'game.exe', export_profile: async () => true, import_profile: async () => null,
     apply: async () => { await new Promise(r => setTimeout(r, 500)); return {ok: true, done: ['2 buttons remapped']}; },
     save_measured: async m => { measured = m; return true; },
+    open_bt_settings: async () => true,
+    pair_state: async () => ({receiver: window.__rx ?? true, receiver_pid: '25A7:FA61', active: window.__act ?? true,
+      last_seen: 0.4, link: window.__link ?? '2.4 GHz', battery: null,
+      bt: window.__bt ?? [{name: 'TK-MS029 BT1', connected: false}]}),
     set_os: async p => Object.assign(os, p), meter_start: async () => true, calib_tkdev: async () => [0],
     calib_start: async () => { window.__cal = {t0: performance.now(), sent: 0}; return true; }, calib_stop: async () => true,
     calib_read: async since => { const c = window.__cal; if (!c) return []; const out = []; const now = performance.now() - c.t0;
@@ -40,7 +44,7 @@
     delete_macro: async id => { delete macros[id]; return state(); },
     test_macro: async () => true, pick_file: async () => 'C:\\Program Files\\App\\App.exe',
     set_setting: async (k, v) => { settings[k] = v; return true; }, osd_preview: async () => true,
-    update_state: async () => ({status: 'uptodate', current: '1.0.2'}), check_update: async () => true,
+    update_state: async () => ({status: 'uptodate', current: '1.0.3'}), check_update: async () => true,
     win_min: async () => {}, win_drag: async () => {}, win_max: async () => {}, win_is_max: async () => false, win_close: async () => {},
   }};
   window.dispatchEvent(new Event('pywebviewready'));
