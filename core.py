@@ -12,7 +12,7 @@ import macros as MX
 import tkms029 as P
 
 APP_NAME = "TK-MS029 Control Center"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 REPO = "silverrrsurferrr/TK-MS029-Control-Center"
 EXE_NAME = "TK-MS029-Control-Center.exe"
 DEFAULT_SETTINGS = {"close_to_tray": True, "start_with_windows": False,
