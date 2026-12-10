@@ -40,7 +40,7 @@
     delete_macro: async id => { delete macros[id]; return state(); },
     test_macro: async () => true, pick_file: async () => 'C:\\Program Files\\App\\App.exe',
     set_setting: async (k, v) => { settings[k] = v; return true; }, osd_preview: async () => true,
-    update_state: async () => ({status: 'uptodate', current: '1.0.0'}), check_update: async () => true,
+    update_state: async () => ({status: 'uptodate', current: '1.0.2'}), check_update: async () => true,
     win_min: async () => {}, win_drag: async () => {}, win_max: async () => {}, win_is_max: async () => false, win_close: async () => {},
   }};
   window.dispatchEvent(new Event('pywebviewready'));

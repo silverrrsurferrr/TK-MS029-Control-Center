@@ -152,12 +152,12 @@ input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(61,242,1
 
 /* customize */
 .cust{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;height:calc(100vh - 150px);min-height:520px}
-.mousestage{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+.mousestage{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;container-type:size;
   background:radial-gradient(480px 420px at 50% 46%,rgba(61,242,163,.08),transparent 70%),linear-gradient(180deg,#121418,#0d0f12);
   display:flex;align-items:center;justify-content:center;padding:28px}
 .mpic{position:relative;line-height:0}
 .mpic img{display:block;width:100%;height:auto;pointer-events:none}
-.mpic.big{height:100%;max-height:620px;aspect-ratio:408/515}
+.mpic.big{width:min(100cqw,calc(100cqh * 520 / 515),626px);height:auto;aspect-ratio:520/515}
 .mpic.big img{height:100%;width:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
 .mpic.small{width:100px}
 .mhot{position:absolute;border:2px solid transparent;border-radius:5px;background:transparent;cursor:pointer;transition:border-color .15s,box-shadow .15s}
@@ -408,7 +408,7 @@ canvas{width:100%;height:300px;display:block}
 @media (max-width:1060px){.caltabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* TK-MS029: the mouse picture is inline SVG */
 .mpic svg{display:block;width:100%;height:auto;pointer-events:none}
-.mpic.big svg{height:100%;width:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
+.mpic.big svg{width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
 .device .thumb .mpic svg{height:120px;width:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}
 #effdpi b{color:var(--fg)}
 .kvs code{font-family:Consolas,monospace;font-size:12px;color:var(--fg2)}
