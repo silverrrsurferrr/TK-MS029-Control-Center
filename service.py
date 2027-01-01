@@ -702,7 +702,8 @@ class Service:
 
     def _status_text(self):
         parts = []
-        parts.append("receiver connected" if self.rx.connected else "receiver not found")
+        parts.append("receiver connected" if self.rx.connected else
+                     "connected over Bluetooth" if P.bt_connected() else "mouse not connected")
         if self._battery is not None:
             parts.append(f"{self._battery}% battery")
         if not self.store.data["settings"].get("remap", True):

@@ -85,13 +85,13 @@ function renderDevice() {
   const st = S.status || {};
   const dot = $('#cdot');
   if (S.online) { dot.className = 'dot on'; $('#ctext').textContent = 'Connected'; }
-  else if (S.receiver) { dot.className = 'dot warn'; $('#ctext').textContent = 'Idle'; }
-  else { dot.className = 'dot bad'; $('#ctext').textContent = 'No receiver'; }
+  else if (S.receiver || S.bluetooth) { dot.className = 'dot warn'; $('#ctext').textContent = 'Idle'; }
+  else { dot.className = 'dot bad'; $('#ctext').textContent = 'Not connected'; }
   const pill = dot.parentElement;                      // not connecting? one click to Pairing
   pill.classList.toggle('link', !S.online);
   pill.title = S.online ? '' : 'Mouse not connecting? Open Pairing';
   pill.onclick = S.online ? null : () => go('pair');
-  $('#devsub').textContent = S.receiver || S.online ? `${st.link || '2.4 GHz'} · ${draft.hw_dpi} DPI` : 'Plug in the USB receiver';
+  $('#devsub').textContent = S.receiver || S.bluetooth || S.online ? `${st.link || '2.4 GHz'} · ${draft.hw_dpi} DPI` : 'Plug in the receiver or use Bluetooth';
   if (st.battery != null) {
     $('#battpill').style.display = '';
     $('#battbar').style.width = Math.max(4, Math.min(100, st.battery)) + '%';
@@ -100,14 +100,14 @@ function renderDevice() {
   } else $('#battpill').style.display = 'none';
   const b = $('#banner');
   const nRemap = Object.keys(remapTable(draft)).length;
-  if (!S.receiver && !S.online) { b.innerHTML = '⚠ Receiver not found. Plug in the TK-MS029 USB receiver (or connect it over Bluetooth); it will be detected automatically.'; b.classList.add('show'); }
+  if (!S.receiver && !S.bluetooth && !S.online) { b.innerHTML = '⚠ Mouse not connected. Plug in the TK-MS029 USB receiver (or connect it over Bluetooth); it will be detected automatically.'; b.classList.add('show'); }
   else if (!S.service) { b.innerHTML = '⚠ The background service isn\'t running, so button changes are off. Close this window and start TK-MS029 Control Center again.'; b.classList.add('show'); }
   else if (S.settings && S.settings.remap === false && nRemap) { b.innerHTML = '⏸ Button remapping is paused. Turn it back on in Settings or from the tray icon.'; b.classList.add('show'); }
   else b.classList.remove('show');
   const remapTxt = !S.service ? 'Off (service not running)' : S.settings.remap === false ? 'Paused' :
     S.remap_on ? `On · ${S.remapped.length} changed` : 'Idle (nothing changed)';
   const kv = [
-    ['Receiver', S.receiver ? 'Connected' : 'Not found'],
+    ['Receiver', S.receiver ? 'Connected' : S.bluetooth ? 'Not needed (on Bluetooth)' : 'Not found'],
     ['Mouse', S.online ? `Active (${st.link || '2.4 GHz'})` : st.last_seen != null ? 'Idle · last used ' + ago(st.last_seen) : 'Move it to show activity'],
     ['DPI', `${draft.hw_dpi} (on the mouse)`],
     ['Report rate', 'Set by the mouse'],
@@ -118,7 +118,7 @@ function renderDevice() {
   const rs = S.remap_stats || {};
   $('#diagkv').innerHTML = [
     ['Model', 'TECKNET TK-MS029'],
-    ['Receiver', S.receiver ? `Connected (${S.receiver_pid})` : 'Not found'],
+    ['Receiver', S.receiver ? `Connected (${S.receiver_pid})` : S.bluetooth ? 'Not needed (on Bluetooth)' : 'Not found'],
     ['Connection', st.link || '–'],
     ['Last activity', ago(st.last_seen)],
     ['Built-in DPI', (S.hw_dpi_levels || []).join(' / ')],

@@ -80,8 +80,9 @@ window.Pair = (() => {
     const bt = P.bt == null ? 'Checking…'
       : P.bt.length ? P.bt.map(d => `${esc(d.name.replace(/^.*?(BT\d)$/i, '$1'))} <small class="${d.connected ? 'good' : ''}">${d.connected ? 'connected' : 'paired'}</small>`).join('<br>')
       : 'None';
+    const onBt = P.link === 'Bluetooth' && P.active || (P.bt || []).some(d => d.connected);
     box.innerHTML =
-      row('Receiver', P.receiver ? `Plugged in <small>${esc(P.receiver_pid || '')}</small>` : 'Not found', P.receiver ? 'good' : 'bad') +
+      row('Receiver', P.receiver ? `Plugged in <small>${esc(P.receiver_pid || '')}</small>` : onBt ? 'Not needed <small>on Bluetooth</small>' : 'Not found', P.receiver ? 'good' : onBt ? '' : 'bad') +
       row('Mouse', mouse[0], mouse[1]) +
       row('Bluetooth', bt) +
       row('Battery', P.battery != null ? P.battery + '%' : (P.link === 'Bluetooth' ? '–' : 'Charge lights on the mouse'));

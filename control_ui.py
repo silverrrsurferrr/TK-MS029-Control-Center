@@ -37,6 +37,7 @@ class Api:
         self._reload_timer = None
         self._frame = winframe.Frame(APP_NAME)
         self._bt = {"devs": None, "t": 0.0, "want": 0.0}
+        self._bt_on = False                   # connected over Bluetooth right now
         threading.Thread(target=self._bg, daemon=True).start()
         threading.Thread(target=self._bt_loop, daemon=True).start()
 
@@ -59,6 +60,7 @@ class Api:
         """Receiver presence and its stored block, for the window (the service does the same)."""
         while True:
             try:
+                self._bt_on = P.bt_connected()
                 present = P.receiver_present()
                 if present and not self._rx.connected:
                     self._rx.open()
@@ -86,13 +88,14 @@ class Api:
         blk = self._rx.last_block
         status = {
             "battery": battery, "charging": False, "full": False,
-            "link": link or ("2.4 GHz" if self._rx.connected else None),
+            "link": link or ("Bluetooth" if self._bt_on else "2.4 GHz" if self._rx.connected else None),
             "last_seen": round(time.time() - seen, 1) if seen else None,
             "block": blk.hex(" ") if blk else None,
         }
         return {
             "receiver": self._rx.connected,
             "receiver_pid": f"{P.VID:04X}:{P.PID:04X}" if self._rx.connected else None,
+            "bluetooth": self._bt_on,
             "online": active,
             "status": status,
             "model": P.MODEL,

@@ -75,6 +75,7 @@ class RateMeter:
         self.tk = {}                          # device handle -> is it the TK-MS029
         self.tk_seen = 0.0                    # last time the TK-MS029 sent anything
         self.tk_link = None
+        self.links = {}                       # device handle -> "2.4 GHz" / "Bluetooth"
         self.hwnd = None
         self.thread = None
         self._proc = WNDPROC(self._wndproc)  # keep a reference
@@ -94,8 +95,9 @@ class RateMeter:
                         name = device_name(h)
                         is_tk = self.tk[h] = P.is_tk_device(name)
                         if is_tk:
-                            self.tk_link = P.link_of(name)
+                            self.links[h] = P.link_of(name)
                     if is_tk:
+                        self.tk_link = self.links.get(h)     # follows the mouse when it changes channel
                         self.tk_seen = time.time()
                     # absolute positions (pen tablets, remote desktop) aren't sensor counts
                     moved = (m.lLastX or m.lLastY) and not (m.usFlags & 0x01)

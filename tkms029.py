@@ -27,6 +27,7 @@ import os
 import subprocess
 import threading
 import time
+import uuid
 from ctypes import wintypes as W
 
 import hid
@@ -145,14 +146,92 @@ def product_string(path: str) -> str:
     return ""
 
 
+# Windows' device tree (cfgmgr32): which Bluetooth device does an input device belong to?
+class _PropKey(ctypes.Structure):
+    _fields_ = [("fmtid", ctypes.c_byte * 16), ("pid", W.ULONG)]
+
+
+def _key(guid, pid):
+    return _PropKey((ctypes.c_byte * 16).from_buffer_copy(uuid.UUID(guid).bytes_le), pid)
+
+
+_KEY_NAME = _key("a45c254e-df1c-4efd-8020-67d146a850e0", 14)        # friendly name
+_KEY_CONTAINER = _key("8c7ed206-3f8a-4827-b3ab-ae9e1faefc6c", 2)    # same for all parts of one device
+_KEY_CONNECTED = _key("83da6326-97a6-4088-9453-a1923f573b29", 15)   # Bluetooth: connected now
+_cfg = ctypes.WinDLL("cfgmgr32")
+_cfg.CM_Locate_DevNodeW.argtypes = (ctypes.POINTER(W.DWORD), W.LPCWSTR, W.ULONG)
+_cfg.CM_Get_DevNode_PropertyW.argtypes = (W.DWORD, ctypes.POINTER(_PropKey), ctypes.POINTER(W.ULONG),
+                                          ctypes.c_void_p, ctypes.POINTER(W.ULONG), W.ULONG)
+_cfg.CM_Get_Device_ID_List_SizeW.argtypes = (ctypes.POINTER(W.ULONG), W.LPCWSTR, W.ULONG)
+_cfg.CM_Get_Device_ID_ListW.argtypes = (W.LPCWSTR, ctypes.c_void_p, W.ULONG, W.ULONG)
+
+
+def _dev_prop(instance_id, key) -> bytes:
+    node = W.DWORD()
+    if _cfg.CM_Locate_DevNodeW(ctypes.byref(node), instance_id, 1):      # 1 = also if not present
+        return b""
+    buf, size, typ = ctypes.create_string_buffer(1024), W.ULONG(1024), W.ULONG()
+    if _cfg.CM_Get_DevNode_PropertyW(node, ctypes.byref(key), ctypes.byref(typ), buf, ctypes.byref(size), 0):
+        return b""
+    return buf.raw[:size.value]
+
+
+def _bt_nodes():
+    """Instance ids of every device paired over Bluetooth (classic and Low Energy)."""
+    ids = []
+    for enum in ("BTHENUM", "BTHLE"):
+        size = W.ULONG()
+        if _cfg.CM_Get_Device_ID_List_SizeW(ctypes.byref(size), enum, 1) or size.value < 2:
+            continue
+        buf = ctypes.create_unicode_buffer(size.value)
+        if not _cfg.CM_Get_Device_ID_ListW(enum, buf, size.value, 1):
+            ids += [i for i in buf[:size.value].split("\0") if i.upper().startswith(enum + "\\DEV_")]
+    return ids
+
+
+def _node_name(instance_id) -> str:
+    return _dev_prop(instance_id, _KEY_NAME).decode("utf-16-le", "ignore").rstrip("\0")
+
+
+def _is_tk_name(name) -> bool:
+    return any(h in (name or "").upper() for h in NAME_HINTS)
+
+
+def bt_owner_name(raw_name: str) -> str:
+    """Name of the paired Bluetooth device (as in Windows' Bluetooth settings) that a
+    Raw Input device belongs to, or "" if there is none."""
+    path = raw_name[4:] if raw_name[:4] in ("\\\\?\\", "\\??\\") else raw_name
+    container = _dev_prop(path.rsplit("#{", 1)[0].replace("#", "\\"), _KEY_CONTAINER)
+    if not container:
+        return ""
+    for i in _bt_nodes():
+        if _dev_prop(i, _KEY_CONTAINER) == container:
+            return _node_name(i)
+    return ""
+
+
+def bt_connected() -> bool:
+    """True while Windows has the TK-MS029 connected over Bluetooth. Fast, no PowerShell."""
+    try:
+        return any(_dev_prop(i, _KEY_CONNECTED)[:1] not in (b"", b"\0")
+                   for i in _bt_nodes() if _is_tk_name(_node_name(i)))
+    except Exception:
+        return False
+
+
 def is_tk_device(raw_name: str) -> bool:
     """True if a Raw Input device name is the TK-MS029 (2.4 GHz receiver or Bluetooth)."""
     up = (raw_name or "").upper()
     if any(i in up for i in RAW_IDS):
         return True
-    if "VID_" in up and "HID#" in up and ("{00001124" in up or "{00001812" in up or "BTH" in up):
-        p = product_string(raw_name).upper()
-        return any(h in p for h in NAME_HINTS)
+    # Bluetooth input devices are named by service, with the ids written VID& (not VID_):
+    #   \\?\HID#{00001812-...}_Dev_VID&02...   Low Energy
+    #   \\?\HID#{00001124-...}_VID&0002...     classic
+    if "HID#{00001812" in up or "HID#{00001124" in up:
+        try:
+            return _is_tk_name(bt_owner_name(raw_name)) or _is_tk_name(product_string(raw_name))
+        except Exception:
+            return False
     return False
 
 
